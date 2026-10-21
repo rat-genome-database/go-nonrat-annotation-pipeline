@@ -1,3 +1,6 @@
+Oct 21, 2026
+  migrated to postgres; updated dependencies
+
 Jun 29, 2026
   mouse source file switched to the maintained gaf/MOUSE-mod.gaf.gz (the flat mgi.gaf.gz alias is deprecated); updated dependencies
 

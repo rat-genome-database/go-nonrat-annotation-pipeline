@@ -180,7 +180,7 @@ public class DAO  {
     public int updateAnnotEx(int key, String notes, String annotExt, String geneProductFormId, Date origCreatedDate) throws Exception {
         String sql = """
             UPDATE full_annot
-            SET notes=?,annotation_extension=?,gene_product_form_id=?,original_created_date=?,last_modified_date=SYSDATE
+            SET notes=?,annotation_extension=?,gene_product_form_id=?,original_created_date=?,last_modified_date=LOCALTIMESTAMP(0)
             WHERE full_annot_key=?
             """;
         return annotationDAO.update(sql, notes, annotExt, geneProductFormId, origCreatedDate, key);
