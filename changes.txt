@@ -1,3 +1,6 @@
+Dec 07, 2026
+  all-species GOA file cleanup: never delete the file the latest (possibly symlinked) download points to; updated dependencies
+
 Jun 29, 2026
   mouse source file switched to the maintained gaf/MOUSE-mod.gaf.gz (the flat mgi.gaf.gz alias is deprecated); updated dependencies
 
