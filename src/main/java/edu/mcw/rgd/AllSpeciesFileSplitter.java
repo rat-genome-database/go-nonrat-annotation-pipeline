@@ -7,6 +7,9 @@ import edu.mcw.rgd.process.Utils;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -36,14 +39,17 @@ public class AllSpeciesFileSplitter {
         }
 
         // if the latest file has the same size as previously downloaded file, delete the previous file
+        // -- but never delete the physical file the latest file resolves to
+        //    (f.e. when the latest file is a symlink to a previous download)
         if( arFiles.size()>1 ) {
             int lastFileIndex = arFiles.size()-1;
-            long lastFileLen = new File(arFiles.get(lastFileIndex)).length();
+            Path lastFile = Paths.get(arFiles.get(lastFileIndex));
+            long lastFileLen = lastFile.toFile().length();
 
             for( int i=lastFileIndex-1; i>=0; i-- ) {
-                File f = new File(arFiles.get(i));
-                if( f.length()==lastFileLen ) {
-                    f.delete();
+                Path f = Paths.get(arFiles.get(i));
+                if( f.toFile().length()==lastFileLen && !Files.isSameFile(f, lastFile) ) {
+                    Files.delete(f);
                 }
             }
         }
